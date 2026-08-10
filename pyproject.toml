@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniret"
+version = "0.1.0"
+description = "Official training and ACM evaluation code for OmniRet (CVPR 2026)."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+license = "MIT"
+authors = [{ name = "Chuong Huynh" }]
+dependencies = [
+  "datasets==5.0.0",
+  "huggingface_hub==1.22.0",
+  "imageio-ffmpeg==0.6.0",
+  "numpy==2.2.6",
+  "pandas==2.3.3",
+  "peft==0.19.1",
+  "Pillow==12.3.0",
+  "pyarrow==24.0.0",
+  "safetensors==0.8.0",
+  "torch==2.9.1+cu128",
+  "torchcodec==0.9.1+cu128",
+  "torchvision==0.24.1+cu128",
+  "transformers==5.13.0",
+]
+
+[project.optional-dependencies]
+train = [
+  "accelerate==1.14.0",
+  "deepspeed==0.19.2",
+  "ninja==1.13.0",
+  "packaging==26.2",
+  "wandb==0.28.0",
+]
+
+[project.scripts]
+omniret-download = "omniret.download:main"
+omniret-train = "omniret.train:main"
+omniret-evaluate = "omniret.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["omniret", "omniret.*"]
+
+[dependency-groups]
+dev = ["build>=1.2,<2", "pytest>=8.3,<9", "ruff>=0.11,<1", "tomli>=2,<3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "gpu: requires CUDA",
+  "distributed: requires multi-GPU torch",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["A", "B", "E4", "E7", "E9", "F", "G", "I", "LOG", "NPY", "T100"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.uv]
+no-build-isolation-package = ["flash-attn"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+torchcodec = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

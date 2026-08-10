@@ -1,0 +1,12 @@
+OmniRet
+Copyright 2026 Chuong Huynh and OmniRet contributors.
+
+This repository's original source code is released under the MIT License.
+OmniRet uses Alibaba-NLP/gte-Qwen2-1.5B-instruct and Qwen/Qwen-Audio.
+Tongyi Qianwen components remain subject to the Tongyi Qianwen LICENSE
+AGREEMENT and their model-card terms. google/siglip-so400m-patch14-384 is
+distributed under Apache License 2.0.
+
+OmniRet-train and ACM compile upstream datasets. Their examples and media
+remain subject to the original dataset and source-media terms. ACM metadata
+is MIT-licensed; its media derives from VGG-Sound.
