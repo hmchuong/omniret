@@ -154,7 +154,7 @@ Matrix multiplication between query and candidate embeddings produces cosine sim
 
 ## Results
 
-Recall percentages for the published Stage 2 `checkpoint-2220`:
+Recall percentages for the published Stage 2 (sorry, we lost the checkpoint of the paper :'(, this is reproduction on a different cluster/smaller batch size):
 
 | ACM task | R@1 | R@5 | R@10 |
 | --- | ---: | ---: | ---: |
